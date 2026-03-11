@@ -456,6 +456,35 @@
     .book-svc-info { font-size: 11px; color: var(--text3); margin-top: 4px; }
 
     .book-section { padding: 0 16px; margin-bottom: 16px; }
+
+    /* Booking location selector */
+    .book-loc-grid { display: flex; flex-direction: column; gap: 8px; }
+    .book-loc-card {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--surface); border: 2px solid var(--border);
+      border-radius: 14px; padding: 12px 14px;
+      cursor: pointer; transition: all 0.25s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+    }
+    .book-loc-card:hover { border-color: var(--primary); }
+    .book-loc-card.selected { border-color: var(--primary); background: rgba(184,144,122,0.06); }
+    .book-loc-card.selected .blc-check { opacity: 1; }
+    .blc-pin {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: rgba(184,144,122,0.1);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .blc-pin svg { width: 16px; height: 16px; stroke: var(--primary); fill: none; stroke-width: 2; }
+    .blc-info { flex: 1; min-width: 0; }
+    .blc-name { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 600; color: var(--dark); }
+    .blc-addr { font-size: 9px; color: var(--text3); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .blc-check {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--primary); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .blc-check svg { width: 12px; height: 12px; stroke: #fff; fill: none; stroke-width: 3; }
     .book-section-title {
       font-family: 'Cormorant Garamond', serif;
       font-size: 16px; font-weight: 700; letter-spacing: 0.5px;
@@ -853,8 +882,8 @@
       <div class="loc-top">
         <div class="loc-pin"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
         <div>
-          <div class="loc-name">Puerto Banus</div>
-          <div class="loc-addr">Edificio Marina Banus No.3, Local 30<br>Marbella, 29660</div>
+          <div class="loc-name">Puerto Ban&uacute;s</div>
+          <div class="loc-addr">Edificio Marina Ban&uacute;s N&ordm;3, Local 30<br>Marbella, 29660</div>
         </div>
       </div>
       <div class="loc-details">
@@ -868,8 +897,8 @@
       <div class="loc-top">
         <div class="loc-pin"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
         <div>
-          <div class="loc-name">Marbella Centro</div>
-          <div class="loc-addr">Av. Ricardo Soriano 72<br>Marbella, 29601</div>
+          <div class="loc-name">Marbella Club Hotel</div>
+          <div class="loc-addr">Blvd. Pr&iacute;ncipe Alfonso von Hohenlohe s/n<br>Marbella, 29602</div>
         </div>
       </div>
       <div class="loc-details">
@@ -882,8 +911,8 @@
       <div class="loc-top">
         <div class="loc-pin"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
         <div>
-          <div class="loc-name">Nueva Andalucia</div>
-          <div class="loc-addr">Centro Comercial La Maestranza, Local 5<br>Marbella, 29660</div>
+          <div class="loc-name">Marbella Centro</div>
+          <div class="loc-addr">Av. Ricardo Soriano 72<br>Marbella, 29601</div>
         </div>
       </div>
       <div class="loc-details">
@@ -1208,7 +1237,38 @@
   <!-- Service summary -->
   <div class="book-summary">
     <div class="book-svc-name" id="book-svc-name">Color by Aveda</div>
-    <div class="book-svc-info" id="book-svc-info">1h 30min &middot; Puerto Banus</div>
+    <div class="book-svc-info" id="book-svc-info">1h 30min</div>
+  </div>
+
+  <!-- Salon selection -->
+  <div class="book-section">
+    <div class="book-section-title">Choose Your Salon</div>
+    <div class="book-loc-grid" id="book-loc-grid">
+      <div class="book-loc-card" onclick="selectBookingLocation(0, this)">
+        <div class="blc-pin"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div class="blc-info">
+          <div class="blc-name">Puerto Ban&uacute;s</div>
+          <div class="blc-addr">Edif. Marina Ban&uacute;s N&ordm;3, Local 30</div>
+        </div>
+        <div class="blc-check"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      </div>
+      <div class="book-loc-card" onclick="selectBookingLocation(1, this)">
+        <div class="blc-pin"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div class="blc-info">
+          <div class="blc-name">Marbella Club Hotel</div>
+          <div class="blc-addr">Blvd. Pr&iacute;ncipe Alfonso von Hohenlohe</div>
+        </div>
+        <div class="blc-check"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      </div>
+      <div class="book-loc-card" onclick="selectBookingLocation(2, this)">
+        <div class="blc-pin"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div class="blc-info">
+          <div class="blc-name">Marbella Centro</div>
+          <div class="blc-addr">Av. Ricardo Soriano 72</div>
+        </div>
+        <div class="blc-check"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      </div>
+    </div>
   </div>
 
   <!-- Calendar -->
@@ -1369,7 +1429,7 @@
     <div class="bc-name">Chakra Massage</div>
     <div class="bc-info">
       Saturday, 28 March &middot; 15:00<br>
-      Marbella Centro &middot; Maria
+      Marbella Club Hotel &middot; Maria
     </div>
   </div>
 
@@ -1496,8 +1556,9 @@
 
 <script>
 // === STATE ===
-const locations = ['Puerto Banus', 'Marbella Centro', 'Nueva Andalucia'];
+const locations = ['Puerto Banús', 'Marbella Club Hotel', 'Marbella Centro'];
 let currentLocation = 0;
+let bookingLocation = 0;
 let currentScreen = 'home';
 let screenHistory = [];
 let selectedDate = null;
@@ -1592,17 +1653,26 @@ function bookService(name, desc, duration, category) {
   selectedDate = null;
   selectedTime = null;
   selectedStylist = 'Any Available';
+  bookingLocation = -1; // Force user to choose salon
 
   document.getElementById('book-svc-name').textContent = name;
-  document.getElementById('book-svc-info').textContent = duration + ' \u00B7 ' + locations[currentLocation];
+  document.getElementById('book-svc-info').textContent = duration;
 
   // Reset selections
   document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
   document.querySelectorAll('.stylist-card').forEach(s => s.classList.remove('selected'));
+  document.querySelectorAll('.book-loc-card').forEach(c => c.classList.remove('selected'));
 
   renderCalendar();
   updateNav('book');
   goScreen('booking');
+}
+
+function selectBookingLocation(idx, el) {
+  bookingLocation = idx;
+  document.querySelectorAll('.book-loc-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('book-svc-info').textContent = bookingDuration + ' \u00B7 ' + locations[idx];
 }
 
 function selectTime(el) {
@@ -1618,8 +1688,17 @@ function selectStylist(el, name) {
 }
 
 function confirmBooking() {
+  if (bookingLocation < 0) {
+    // Highlight salon section if not selected
+    const grid = document.getElementById('book-loc-grid');
+    grid.style.outline = '2px solid #e85050';
+    grid.style.outlineOffset = '4px';
+    grid.style.borderRadius = '16px';
+    setTimeout(() => { grid.style.outline = 'none'; }, 2000);
+    grid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
   if (!selectedDate || !selectedTime) {
-    // Provide defaults if not selected
     if (!selectedDate) selectedDate = 'Wed, 18 March';
     if (!selectedTime) selectedTime = '11:00';
   }
@@ -1627,7 +1706,7 @@ function confirmBooking() {
   document.getElementById('conf-service').textContent = bookingService;
   document.getElementById('conf-date').textContent = selectedDate;
   document.getElementById('conf-time').textContent = selectedTime;
-  document.getElementById('conf-location').textContent = locations[currentLocation];
+  document.getElementById('conf-location').textContent = locations[bookingLocation];
   document.getElementById('conf-stylist').textContent = selectedStylist;
 
   goScreen('confirmation');
@@ -1710,7 +1789,7 @@ function changeMonth(dir) {
 }
 
 // === TOUCH EFFECTS ===
-document.querySelectorAll('.cat-item,.svc-item,.fcard,.bn,.back,.promo,.loc-card,.loc-pill,.pm-item,.hh-btn,.back-btn,.time-slot,.stylist-card,.ca-btn,.confirm-btn,.svc-book-btn,.cal-nav-btn').forEach(el => {
+document.querySelectorAll('.cat-item,.svc-item,.fcard,.bn,.back,.promo,.loc-card,.loc-pill,.pm-item,.hh-btn,.back-btn,.time-slot,.stylist-card,.ca-btn,.confirm-btn,.svc-book-btn,.cal-nav-btn,.book-loc-card').forEach(el => {
   el.addEventListener('touchstart', () => {
     el.style.transform = 'scale(0.96)';
     el.style.transition = 'transform 0.1s';
